@@ -1,0 +1,68 @@
+---
+draft: false
+title: Fitur
+description: Apa yang dilakukan PhyBatik untuk pengguna, dari akun hingga editor dan belanja.
+---
+
+Apa yang dilakukan PhyBatik untuk pengguna, mulai dari masuk ke akun hingga kreasi motif dan pesanan. Setiap halaman memisahkan fakta yang terverifikasi dari pertanyaan yang masih perlu dikonfirmasi.
+
+## Peta fitur
+
+```mermaid
+flowchart LR
+  Guest["Tamu"] --> Home["Beranda & eksplorasi"]
+  Guest --> Lens["Batik Lens"]
+  Guest --> Create["Kreasi & draft"]
+  Account["Akun"] --> Home
+  Account --> Create
+  Create --> Nithik["Nithik"]
+  Create --> Klowong["Klowong"]
+  Klowong --> Isen["Isen"]
+  Create --> Mockup["Mockup produk"]
+  Mockup --> Cart["Keranjang"]
+  Cart --> Checkout["Checkout & pembayaran"]
+  Checkout --> Orders["Pesanan"]
+  Home --> Community["Komunitas"]
+```
+
+Diagram ini menunjukkan jalur utama dari eksplorasi atau pembuatan motif sampai ke commerce. Detail implementasi setiap node tersedia pada halaman fitur di sidebar.
+
+## Mulai awal & akun
+
+| Halaman | Yang dibahas |
+| --- | --- |
+| [Autentikasi](./autentikasi/) | Login, register, Google OAuth, lupa password, `auth_token`, dan `guest_id`. |
+| [Profil dan pengaturan](./profil-dan-pengaturan/) | Profil, akun, bahasa, tema, privasi, tentang, dan logout. |
+| [Alamat dan peta](./alamat-dan-peta/) | Form alamat, daftar alamat, pemilihan titik peta, geolocation, dan geocoding. |
+| [Notifikasi](./notifikasi/) | Daftar notifikasi, unread state, device token, dan draft reminder. |
+
+## Beranda & eksplorasi
+
+| Halaman | Yang dibahas |
+| --- | --- |
+| [Beranda dan navigasi](./home-dan-navigasi/) | Shell `MainBottomNavPage` lima tab, route arguments, dan CTA Beranda. |
+| [Batik Hari Ini](./batik-hari-ini/) | Konten harian, kalender, CTA Kosmogram, dan share/deep link. |
+| [Batik Lens](./batik-lens/) | Identifikasi motif dari kamera, evidence, feedback, dan share. |
+| [Filobatik](./filobatik/) | Navigasi pohon motif dan pencarian motif dari `assets/motif/`. |
+| [UMKM dan lokasi](./umkm/) | Daftar tempat UMKM dan fokus lokasi saat membuka halaman. |
+| [Panduan dan video](./panduan-dan-video/) | Artikel, video YouTube iframe, dan halaman eksternal via WebView. |
+
+## Kreasi & editor
+
+| Halaman | Yang dibahas |
+| --- | --- |
+| [Kreasi dan draft](./kreasi-dan-draft/) | Entry point Nithik/Klowong, draft lokal/remote, dan template. |
+| [Editor Nithik](./nithik/) | Layer, box, transform, undo/redo, coachmark, dan hasil generate. |
+| [Editor Klowong](./klowong/) | Komposisi objek motif, warna, layer, multiselect, dan template. |
+| [Editor Isen](./isen/) | Pilihan motif pengisi, tools, opacity, dan hasil kembali ke Klowong. |
+| [Mockup produk](./mockup/) | Preview desain pada produk dan penerusan pilihan ke commerce. |
+| [Upload kreasi](./upload-kreasi/) | Form publikasi/komersial dan multipart request ke API. |
+
+## Belanja & komunitas
+
+| Halaman | Yang dibahas |
+| --- | --- |
+| [Keranjang](./keranjang/) | Item dari API, kuantitas, hapus item, dan lanjut ke checkout. |
+| [Checkout dan pembayaran](./checkout/) | Alamat, courier, ongkir, opsi pembayaran, dan pembuatan order. |
+| [Pesanan](./pesanan/) | Daftar order, detail, status pembayaran/pengiriman, dan riwayat transaksi. |
+| [Komunitas](./komunitas/) | Feed karya, pencarian/filter, detail, like, share, dan karya milik user. |

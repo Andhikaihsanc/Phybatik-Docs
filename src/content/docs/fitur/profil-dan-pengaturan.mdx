@@ -1,0 +1,41 @@
+---
+draft: false
+title: Profil dan pengaturan
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Kelola akun, bahasa, privasi, informasi aplikasi, dan akses area profil.
+
+Yang Anda lihat: halaman profil dan layar pendukung yang dipakai pengguna untuk mengatur akun dan preferensi.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Profil dan pengaturan pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-profil.png', label: 'Profil' },
+    { src: '/screenshots/mobile-akun.png', label: 'Pengaturan akun' },
+    { src: '/screenshots/mobile-bahasa.png', label: 'Bahasa' },
+    { src: '/screenshots/mobile-privasi.png', label: 'Kebijakan privasi' },
+    { src: '/screenshots/mobile-tentang.png', label: 'Tentang' },
+  ]}
+/>
+
+## Layar dan data
+
+| Layar | File | Yang ditampilkan |
+| --- | --- | --- |
+| Profil | `lib/pages/profil_page.dart` | Ringkasan akun, menu kreasi/pesanan/komunitas, dan navigasi pengaturan |
+| Akun | `lib/pages/akun_page.dart` | Informasi akun pengguna |
+| Bahasa | `lib/pages/bahasa_page.dart` | Pilihan bahasa aplikasi (`id`/`en`) |
+| Privasi | `lib/pages/privasi_page.dart` | Konten kebijakan privasi |
+| Tentang | `lib/pages/tentang_page.dart` | Informasi aplikasi PhyBatik |
+| Pengaturan | `lib/pages/pengaturan_page.dart` | Preferensi tema/pengaturan sesuai implementasi halaman |
+
+## Catatan
+
+- Preferensi bahasa disimpan lewat `LanguagePreferences` dan dipakai juga untuk header `Accept-Language`.
+- Logout dan state akun mengikuti kontrak `ApiService`/SharedPreferences.
+
+**Source:** `lib/pages/profil_page.dart`, `lib/pages/akun_page.dart`, `lib/pages/pengaturan_page.dart`, `lib/pages/bahasa_page.dart`, `lib/pages/privasi_page.dart`, `lib/pages/tentang_page.dart`, `lib/utils/language_preferences.dart`.

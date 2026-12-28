@@ -1,0 +1,32 @@
+---
+draft: false
+title: Mockup produk
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Terapkan desain batik ke produk mockup sebelum disimpan atau diteruskan.
+
+Yang Anda lihat: pratinjau motif pada produk dengan kontrol tampilan mockup.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Mockup produk pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-mockup.png', label: 'Mockup produk' }]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman mockup | `lib/pages/mockup_page.dart` | Render motif ke produk, kontrol motif/mockup/alat |
+| Produk | `lib/models/product_model.dart`, `lib/models/product_details_model.dart` | Data produk/variasi mockup |
+| Aset mask | `assets/motif_masks/` | Masking motif pada produk |
+
+## Catatan
+
+- Mockup dapat menerima image awal, nama proyek, dan metadata remote koleksi.
+- Screenshot memakai asset motif lokal untuk menampilkan state mockup yang terisi.
+
+**Source:** `lib/pages/mockup_page.dart`, `lib/models/product_model.dart`, `lib/models/product_details_model.dart`, `assets/motif_masks/`.

@@ -1,0 +1,35 @@
+---
+draft: false
+title: Batik Hari Ini
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Konten batik harian, kalender budaya, dan detail motif yang ditampilkan aplikasi.
+
+Yang Anda lihat: kartu Batik Hari Ini di beranda dan halaman detailnya saat pengguna membuka konten harian.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Batik Hari Ini pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-home.png', label: 'Home' },
+    { src: '/screenshots/mobile-batik-hari-ini.png', label: 'Batik Hari Ini' },
+  ]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman Batik Hari Ini | `lib/pages/batik_hari_ini_page.dart` | Menampilkan konten harian, kalender, CTA, dan share/deep link |
+| Model | `lib/models/batik_of_the_day.dart` | Data batik harian |
+| Deep link | `lib/utils/deep_link_service.dart` | Membuka konten dari tautan aplikasi |
+
+## Catatan
+
+- Konten harian juga muncul sebagai kartu pada Home.
+- Share/deep link mengikuti konfigurasi route dan payload yang tersedia.
+
+**Source:** `lib/pages/batik_hari_ini_page.dart`, `lib/models/batik_of_the_day.dart`, `lib/utils/deep_link_service.dart`, `lib/pages/home_page.dart`.

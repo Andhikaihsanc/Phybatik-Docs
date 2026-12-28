@@ -1,0 +1,37 @@
+---
+draft: false
+title: Alamat dan peta
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Kelola alamat pengiriman dan pilih titik lokasi pada peta.
+
+Yang Anda lihat: form alamat, daftar alamat tersimpan, dan pemilihan titik lokasi untuk kebutuhan pengiriman.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Alamat dan peta pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-alamat.png', label: 'Form alamat' },
+    { src: '/screenshots/mobile-alamat-saya.png', label: 'Alamat saya' },
+    { src: '/screenshots/mobile-maps.png', label: 'Peta lokasi' },
+  ]}
+/>
+
+## Layar dan data
+
+| Layar | File | Data / perilaku |
+| --- | --- | --- |
+| Form alamat | `lib/pages/alamat_page.dart` | Input alamat pengiriman |
+| Alamat saya | `lib/pages/alamat_saya_page.dart` | Daftar alamat tersimpan, alamat utama |
+| Peta | `lib/pages/maps_page.dart` | Pilih titik lokasi, lokasi saat ini, konfirmasi titik |
+| Model | `lib/models/user_address_model.dart` | Struktur data alamat pengguna |
+
+## Catatan
+
+- Fitur lokasi memerlukan permission perangkat dan layanan lokasi/geocoding.
+- Perilaku default alamat utama mengikuti respons/API yang dipakai checkout.
+
+**Source:** `lib/pages/alamat_page.dart`, `lib/pages/alamat_saya_page.dart`, `lib/pages/maps_page.dart`, `lib/models/user_address_model.dart`.

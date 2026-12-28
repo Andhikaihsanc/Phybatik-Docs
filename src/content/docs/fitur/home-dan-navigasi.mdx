@@ -1,0 +1,45 @@
+---
+draft: false
+title: Beranda dan navigasi
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Navigasi utama PhyBatik dengan lima tab dan pintasan dari beranda.
+
+Yang Anda lihat: shell `MainBottomNavPage`, tab bawah aplikasi, dan CTA utama yang tersedia dari Home.
+
+## Screenshot
+
+<PhoneShowcase ariaLabel="Navigasi utama PhyBatik" />
+
+Screenshot dan alur halaman mengacu pada aplikasi di repository `mobile-app`.
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Startup"] --> B["MainBottomNavPage"]
+  B --> C["Home"]
+  B --> D["Batik Lens"]
+  B --> E["Kreasi"]
+  B --> F["Komunitas"]
+  B --> G["Profil"]
+  C --> H["Feature detail"]
+```
+
+## Layar dan data
+
+| Layar | File | Peran |
+| --- | --- | --- |
+| Shell tab | `lib/pages/main_navbar_page.dart` | Menampung 5 tab dan route argument `initialIndex`/`searchQuery` |
+| Home | `lib/pages/home_page.dart` | Banner, Batik Hari Ini, lokasi, dan pintasan fitur |
+| Bottom nav | `lib/widgets/bottom_navbar.dart` | Label/tab: Home, Batik Lens, Kreasi, Komunitas, Profil |
+
+## Catatan
+
+- Route `/` membuka shell utama.
+- `initialIndex` dan `searchQuery` bisa dikirim sebagai route arguments.
+- Layout home menyesuaikan ukuran layar melalui responsive layout.
+
+**Source:** `lib/pages/main_navbar_page.dart`, `lib/pages/home_page.dart`, `lib/widgets/bottom_navbar.dart`, `lib/routes.dart`, `lib/utils/responsive_layout.dart`.

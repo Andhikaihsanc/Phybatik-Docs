@@ -1,0 +1,47 @@
+---
+draft: false
+title: Batik Lens
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Identifikasi motif batik dari kamera atau gambar, lalu tampilkan hasil dan evidence.
+
+Yang Anda lihat: layar Batik Lens saat pengguna memindai motif dan aplikasi menampilkan hasil identifikasi.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Batik Lens pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-batik-lens.png', label: 'Batik Lens' }]}
+/>
+
+Screenshot diambil saat kamera simulator tidak tersedia. Hasil identifikasi nyata memerlukan permission kamera dan konfigurasi lokal.
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Buka scanner"] --> B["Permission kamera"]
+  B --> C["Ambil gambar"]
+  C --> D["Validasi lokal"]
+  D --> E["Request identify"]
+  E --> F["Parse result"]
+  F --> G["Tampilkan motif / evidence"]
+  G --> H["Feedback / share"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman scanner | `lib/pages/batik_lens_page.dart` | Kamera, scan, hasil, feedback, dan share |
+| Model hasil | `lib/models/batik_lens_identification.dart` | Identification, related motif, evidence, warning |
+| API | `lib/utils/api_service.dart` | Request identify dan feedback |
+
+## Catatan
+
+- API key dibaca dari environment; nilai tidak ditulis di dokumentasi.
+- Zoom kamera, permission, dan kualitas hasil perlu diuji di perangkat nyata.
+
+**Source:** `lib/pages/batik_lens_page.dart`, `lib/models/batik_lens_identification.dart`, `lib/utils/api_service.dart`, `test/batik_lens_api_contract_test.dart`.

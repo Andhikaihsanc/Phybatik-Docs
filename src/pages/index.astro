@@ -1,0 +1,475 @@
+---
+import logo from '../assets/phybatik.png';
+import '../styles/landing.css';
+
+const navGroups = [
+  {
+    label: 'Mulai',
+    href: '/mulai/',
+    overview: 'Ringkasan Mulai',
+    links: [
+      { label: 'Mulai cepat', href: '/mulai/quick-start/' },
+      { label: 'Struktur proyek', href: '/mulai/struktur-proyek/' },
+      { label: 'Arsitektur', href: '/mulai/arsitektur/' },
+      { label: 'Alur awal aplikasi', href: '/mulai/alur-startup/' },
+    ],
+  },
+  {
+    label: 'Fitur',
+    href: '/fitur/',
+    overview: 'Ringkasan Fitur',
+    wide: true,
+    groups: [
+      {
+        title: 'Mulai awal & akun',
+        links: [
+          { label: 'Autentikasi', href: '/fitur/autentikasi/' },
+          { label: 'Profil dan pengaturan', href: '/fitur/profil-dan-pengaturan/' },
+          { label: 'Alamat dan peta', href: '/fitur/alamat-dan-peta/' },
+          { label: 'Notifikasi', href: '/fitur/notifikasi/' },
+        ],
+      },
+      {
+        title: 'Beranda & eksplorasi',
+        links: [
+          { label: 'Beranda dan navigasi', href: '/fitur/home-dan-navigasi/' },
+          { label: 'Batik Hari Ini', href: '/fitur/batik-hari-ini/' },
+          { label: 'Batik Lens', href: '/fitur/batik-lens/' },
+          { label: 'Filobatik', href: '/fitur/filobatik/' },
+          { label: 'UMKM dan lokasi', href: '/fitur/umkm/' },
+          { label: 'Panduan dan video', href: '/fitur/panduan-dan-video/' },
+        ],
+      },
+      {
+        title: 'Kreasi & editor',
+        links: [
+          { label: 'Kreasi dan draft', href: '/fitur/kreasi-dan-draft/' },
+          { label: 'Editor Nithik', href: '/fitur/nithik/' },
+          { label: 'Editor Klowong', href: '/fitur/klowong/' },
+          { label: 'Editor Isen', href: '/fitur/isen/' },
+          { label: 'Mockup produk', href: '/fitur/mockup/' },
+          { label: 'Upload kreasi', href: '/fitur/upload-kreasi/' },
+        ],
+      },
+      {
+        title: 'Belanja & komunitas',
+        links: [
+          { label: 'Keranjang', href: '/fitur/keranjang/' },
+          { label: 'Checkout dan pembayaran', href: '/fitur/checkout/' },
+          { label: 'Pesanan', href: '/fitur/pesanan/' },
+          { label: 'Komunitas', href: '/fitur/komunitas/' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Panduan',
+    href: '/panduan/',
+    overview: 'Ringkasan Panduan',
+    links: [
+      { label: 'Jalankan di perangkat', href: '/panduan/menjalankan-perangkat/' },
+      { label: 'Buat fitur', href: '/panduan/menambah-fitur/' },
+      { label: 'Jalankan tes dan cek', href: '/panduan/testing/' },
+      { label: 'Build Android dan iOS', href: '/panduan/build/' },
+      { label: 'Deployment dokumentasi dan aplikasi', href: '/panduan/deployment/' },
+    ],
+  },
+  {
+    label: 'Integrasi',
+    href: '/integrasi/',
+    overview: 'Ringkasan Integrasi',
+    links: [
+      { label: 'REST API backend', href: '/integrasi/api-backend/' },
+      { label: 'Firebase', href: '/integrasi/firebase/' },
+      { label: 'Google Sign-In', href: '/integrasi/google-sign-in/' },
+      { label: 'Notifikasi dan deep link', href: '/integrasi/notifikasi-dan-deeplink/' },
+      { label: 'Media dan lokasi', href: '/integrasi/media-lokasi/' },
+      { label: 'Native bridge', href: '/integrasi/native-bridge/' },
+    ],
+  },
+  {
+    label: 'Referensi',
+    href: '/referensi/',
+    overview: 'Ringkasan Referensi',
+    wide: true,
+    groups: [
+      {
+        title: 'Aplikasi',
+        links: [
+          { label: 'Endpoint API', href: '/referensi/api/' },
+          { label: 'Lingkungan', href: '/referensi/environment/' },
+          { label: 'Tumpukan teknologi', href: '/referensi/tech-stack/' },
+          { label: 'Penyimpanan lokal', href: '/referensi/penyimpanan-lokal/' },
+          { label: 'Lokalisasi', href: '/referensi/lokalisasi/' },
+          { label: 'Glosarium produk', href: '/referensi/glosarium/' },
+        ],
+      },
+      {
+        title: 'Repositori & rilis',
+        links: [
+          { label: 'Versi dan cabang', href: '/referensi/versi-dan-cabang/' },
+          { label: 'Skrip', href: '/referensi/skrip/' },
+          { label: 'File konfigurasi', href: '/referensi/file-konfigurasi/' },
+        ],
+      },
+    ],
+  },
+];
+
+const moreLinks = [
+  { label: 'Kontribusi', href: '/kontribusi/' },
+  { label: 'Konsep', href: '/konsep/' },
+  { label: 'Pemecahan masalah', href: '/pemecahan-masalah/' },
+  { label: 'Rilis', href: '/rilis/' },
+];
+
+const drawerGroups = [
+  {
+    title: 'Menggunakan aplikasi',
+    links: [
+      { label: 'Mulai', href: '/mulai/' },
+      { label: 'Fitur', href: '/fitur/' },
+      { label: 'Integrasi', href: '/integrasi/' },
+    ],
+  },
+  {
+    title: 'Membangun dan merawat',
+    links: [
+      { label: 'Panduan', href: '/panduan/' },
+      { label: 'Kontribusi', href: '/kontribusi/' },
+      { label: 'Referensi', href: '/referensi/' },
+      { label: 'Konsep', href: '/konsep/' },
+      { label: 'Pemecahan masalah', href: '/pemecahan-masalah/' },
+      { label: 'Rilis', href: '/rilis/' },
+    ],
+  },
+];
+
+const phones = [
+  { src: '/screenshots/mobile-home.png', alt: 'Layar Beranda' },
+  { src: '/screenshots/mobile-batik-lens.png', alt: 'Layar Batik Lens' },
+  { src: '/screenshots/mobile-kreasi.png', alt: 'Layar Kreasi' },
+  { src: '/screenshots/mobile-komunitas.png', alt: 'Layar Komunitas' },
+  { src: '/screenshots/mobile-profil.png', alt: 'Layar Profil' },
+];
+---
+
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dokumentasi PhyBatik | PhyBatik</title>
+    <meta
+      name="description"
+      content="Cara kerja aplikasi PhyBatik, cara menjalankannya, dan cara merilisnya."
+    />
+    <meta property="og:title" content="Dokumentasi PhyBatik" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id" />
+    <meta
+      property="og:description"
+      content="Cara kerja aplikasi PhyBatik, cara menjalankannya, dan cara merilisnya."
+    />
+    <meta property="og:site_name" content="PhyBatik" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('starlight-theme');
+          const theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="pb-skip-link" href="#_top">Lewati ke konten</a>
+    <div class="pb-layout">
+      <header class="pb-header">
+        <div class="pb-container pb-header-inner">
+          <button
+            type="button"
+            class="pb-mobile-toggle"
+            data-pb-drawer-open
+            aria-expanded="false"
+            aria-controls="pb-mobile-drawer"
+            aria-label="Buka menu"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+            </svg>
+          </button>
+          <a href="/" class="pb-site-title" aria-label="PhyBatik">
+            <img src={logo.src} width="99" height="36" alt="PhyBatik" />
+          </a>
+          <nav class="pb-header-nav" aria-label="Navigasi utama">
+            {
+              navGroups.map((group, index) => (
+                <div class="pb-nav-item" data-pb-dropdown>
+                  <div class="pb-nav-trigger">
+                    <a href={group.href} class="pb-nav-link">{group.label}</a>
+                    <button
+                      type="button"
+                      class="pb-nav-chevron"
+                      data-pb-dropdown-toggle
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      aria-controls={`pb-panel-${index}`}
+                      aria-label={`Menu ${group.label}`}
+                    >
+                      <svg class="pb-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    id={`pb-panel-${index}`}
+                    class:list={['pb-dropdown', { 'pb-dropdown--wide': group.wide }]}
+                    data-pb-dropdown-panel
+                    hidden
+                  >
+                    <a href={group.href} class="pb-panel-overview">{group.overview}</a>
+                    {group.links ? (
+                      <ul class="pb-panel-list">
+                        {group.links.map((link) => (
+                          <li><a href={link.href} class="pb-panel-link">{link.label}</a></li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div class="pb-panel-grid">
+                        {group.groups?.map((sub) => (
+                          <div class="pb-panel-group">
+                            <div class="pb-panel-group-title">{sub.title}</div>
+                            <ul class="pb-panel-list">
+                              {sub.links.map((link) => (
+                                <li><a href={link.href} class="pb-panel-link">{link.label}</a></li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))
+            }
+            <div class="pb-nav-item" data-pb-dropdown>
+              <button
+                type="button"
+                class="pb-more-btn"
+                data-pb-dropdown-toggle
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="pb-panel-more"
+              >
+                <span>Lainnya</span>
+                <svg class="pb-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+              <div id="pb-panel-more" class="pb-dropdown pb-dropdown--compact" data-pb-dropdown-panel hidden>
+                <ul class="pb-panel-list">
+                  {moreLinks.map((link) => (
+                    <li><a href={link.href} class="pb-panel-link">{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </nav>
+          <div class="pb-header-right">
+            <button
+              type="button"
+              class="pb-theme-toggle"
+              data-pb-theme-toggle
+              aria-label="Ubah tema"
+              title="Ubah tema"
+            >
+              <svg class="pb-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" /><path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" /><path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <svg class="pb-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="pb-main" id="_top">
+        <div class="pb-container">
+          <section class="pb-hero">
+            <div class="pb-hero-heading">
+              <h1><span class="pb-hero-muted">Dokumentasi</span> PhyBatik</h1>
+              <p class="pb-hero-sub">Aplikasi Seluler · Android dan iOS</p>
+            </div>
+            <p class="pb-hero-tagline">
+              Cara kerja aplikasi, cara menjalankannya, dan cara merilisnya.
+            </p>
+            <div class="pb-actions">
+              <a href="/mulai/" class="pb-cta">
+                Mulai
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z" />
+                </svg>
+              </a>
+            </div>
+          </section>
+
+          <section class="pb-stage" aria-label="Tampilan aplikasi PhyBatik">
+            <div class="pb-dither-frame">
+              <div class="pb-dither-dots" aria-hidden="true"></div>
+              <div class="pb-phone-row">
+                {
+                  phones.map((phone) => (
+                    <figure class="pb-phone">
+                      <div class="pb-phone-bezel">
+                        <img src={phone.src} alt={phone.alt} loading="eager" decoding="async" />
+                      </div>
+                    </figure>
+                  ))
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="pb-cards" aria-label="Bagian dokumentasi">
+            <a href="/fitur/" class="pb-card">
+              <span>
+                <span class="pb-card-title">Fitur</span>
+                <span class="pb-card-description">
+                  Kreasi Nithik, Klowong, Isen, Batik Lens, komunitas, dan alur belanja.
+                </span>
+              </span>
+              <svg class="pb-card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z" />
+              </svg>
+            </a>
+            <a href="/referensi/" class="pb-card">
+              <span>
+                <span class="pb-card-title">Referensi</span>
+                <span class="pb-card-description">
+                  Endpoint API, lingkungan, tumpukan teknologi, penyimpanan, dan lokalisasi.
+                </span>
+              </span>
+              <svg class="pb-card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z" />
+              </svg>
+            </a>
+          </section>
+        </div>
+      </main>
+
+      <footer class="pb-footer">
+        <div class="pb-container">
+          <div class="pb-footer-text">Dokumentasi PhyBatik</div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="pb-mobile-drawer" class="pb-drawer" data-pb-drawer aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+      <div class="pb-drawer-backdrop" data-pb-drawer-close></div>
+      <div class="pb-drawer-panel" tabindex="-1">
+        <div class="pb-drawer-header">
+          <a href="/" class="pb-site-title" aria-label="PhyBatik">
+            <img src={logo.src} width="99" height="36" alt="PhyBatik" />
+          </a>
+          <button type="button" class="pb-drawer-close" data-pb-drawer-close aria-label="Tutup menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="pb-drawer-scroll">
+          <nav class="pb-drawer-nav" aria-label="Bagian utama">
+            {
+              drawerGroups.map((group) => (
+                <div>
+                  <div class="pb-drawer-group-title">{group.title}</div>
+                  {group.links.map((link) => (
+                    <a class="pb-drawer-link" href={link.href}>{link.label}</a>
+                  ))}
+                </div>
+              ))
+            }
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+
+      document.querySelectorAll<HTMLButtonElement>('[data-pb-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('starlight-theme', next);
+          } catch (e) {}
+        });
+      });
+
+      const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-pb-dropdown]'));
+      const closeDropdowns = (except?: HTMLElement) => {
+        dropdowns.forEach((item) => {
+          if (item === except) return;
+          item.querySelector<HTMLButtonElement>('[data-pb-dropdown-toggle]')?.setAttribute('aria-expanded', 'false');
+          const panel = item.querySelector<HTMLElement>('[data-pb-dropdown-panel]');
+          if (panel) panel.hidden = true;
+        });
+      };
+
+      dropdowns.forEach((item) => {
+        const toggle = item.querySelector<HTMLButtonElement>('[data-pb-dropdown-toggle]');
+        const panel = item.querySelector<HTMLElement>('[data-pb-dropdown-panel]');
+        if (!toggle || !panel) return;
+        toggle.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const willOpen = panel.hidden;
+          closeDropdowns(item);
+          panel.hidden = !willOpen;
+          toggle.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
+
+      document.addEventListener('click', () => closeDropdowns());
+
+      const drawer = document.querySelector<HTMLElement>('[data-pb-drawer]');
+      const drawerOpenBtn = document.querySelector<HTMLButtonElement>('[data-pb-drawer-open]');
+      const setDrawer = (open: boolean) => {
+        if (!drawer || !drawerOpenBtn) return;
+        drawer.dataset.open = String(open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        drawerOpenBtn.setAttribute('aria-expanded', String(open));
+        if (open) drawer.querySelector<HTMLElement>('.pb-drawer-panel')?.focus();
+      };
+
+      drawerOpenBtn?.addEventListener('click', () => setDrawer(true));
+      document.querySelectorAll<HTMLElement>('[data-pb-drawer-close]').forEach((el) => {
+        el.addEventListener('click', () => setDrawer(false));
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeDropdowns();
+          setDrawer(false);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+draft: false
+title: Pesanan
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Pantau pesanan, status pembayaran, dan riwayat transaksi.
+
+Yang Anda lihat: daftar pesanan aktif dan riwayat transaksi pengguna.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Pesanan pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-pesanan.png', label: 'Pesanan saya' },
+    { src: '/screenshots/mobile-history-transaction.png', label: 'Riwayat transaksi' },
+  ]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Pesanan | `lib/pages/pesanan_page.dart` | Daftar pesanan dan status |
+| Riwayat transaksi | `lib/pages/history_transaction_page.dart` | Riwayat transaksi/pembayaran |
+| Order model | `lib/models/order_model.dart` | Data order |
+| Card model | `lib/models/card_pesanan_model.dart` | Representasi item pesanan |
+
+## Catatan
+
+- Status yang tampil mengikuti data backend (menunggu, dibayar, gagal/kedaluwarsa, dll.).
+- Detail order dapat berubah sesuai kontrak API yang aktif.
+
+**Source:** `lib/pages/pesanan_page.dart`, `lib/pages/history_transaction_page.dart`, `lib/models/order_model.dart`, `lib/models/card_pesanan_model.dart`.

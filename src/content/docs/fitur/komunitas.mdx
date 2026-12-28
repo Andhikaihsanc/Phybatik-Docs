@@ -1,0 +1,47 @@
+---
+draft: false
+title: Komunitas
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Jelajahi karya komunitas, buka detail, dan bagikan atau sukai karya.
+
+Yang Anda lihat: feed komunitas PhyBatik dan halaman detail karya.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Komunitas pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-komunitas.png', label: 'Feed komunitas' },
+    { src: '/screenshots/mobile-karya-detail.png', label: 'Detail karya' },
+  ]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Community feed"] --> B["Search / filter"]
+  B --> C["Load karya"]
+  C --> D["Detail karya"]
+  D --> E["Like"]
+  D --> F["Share"]
+  D --> G["Open editor"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Feed komunitas | `lib/pages/community_page.dart` | Daftar karya, filter, pencarian |
+| Detail karya | `lib/pages/detail_community_page.dart` | Detail, like, share, tambah ke koleksi |
+| Karya saya | `lib/pages/my_community.dart` | Daftar karya milik user |
+
+## Catatan
+
+- Aksi unduh/edit/hapus mengikuti kepemilikan karya dan status API.
+- Deep link karya dapat membuka detail komunitas.
+
+**Source:** `lib/pages/community_page.dart`, `lib/pages/detail_community_page.dart`, `lib/pages/my_community.dart`, `test/community_page_ui_test.dart`.

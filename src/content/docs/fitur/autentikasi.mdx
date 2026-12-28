@@ -1,0 +1,54 @@
+---
+draft: false
+title: Autentikasi
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Masuk, daftar, reset kata sandi, dan Google OAuth pada PhyBatik.
+
+Yang Anda lihat: cara pengguna masuk ke akun, menyimpan sesi, lalu kembali ke shell utama aplikasi.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Autentikasi pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-login.png', label: 'Masuk' },
+    { src: '/screenshots/mobile-register.png', label: 'Daftar' },
+    { src: '/screenshots/mobile-forgot-password.png', label: 'Lupa kata sandi' },
+  ]}
+/>
+
+Screenshot diambil dari simulator iPhone. Alur Google OAuth memerlukan konfigurasi lokal.
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Login / Register"] --> B["Input credential"]
+  B --> C["ApiService"]
+  C --> D["Token response"]
+  D --> E["SharedPreferences"]
+  E --> F["Home"]
+  B --> G["Google Sign-In"]
+  G --> C
+```
+
+## Layar dan data
+
+| Layar | File | Data / perilaku |
+| --- | --- | --- |
+| Masuk | `lib/pages/login_page.dart` | Email/kata sandi, error state, navigasi ke Home |
+| Daftar | `lib/pages/register_page.dart` | Pendaftaran akun baru |
+| Lupa kata sandi | `lib/pages/lupa_password_page.dart` | Permintaan reset password |
+| OAuth Google | `lib/utils/google_oauth_service.dart` | Hasil OAuth diteruskan ke endpoint login Google |
+| Sesi | `lib/utils/api_service.dart` | `auth_token` dan `guest_id` di SharedPreferences |
+
+## Catatan
+
+- Nilai token tidak ditulis ke dokumentasi.
+- Session expired ditangani oleh API service dan navigasi aplikasi.
+- Path OAuth dapat dikonfigurasi melalui environment.
+
+**Source:** `lib/pages/login_page.dart`, `lib/pages/register_page.dart`, `lib/pages/lupa_password_page.dart`, `lib/utils/google_oauth_service.dart`, `lib/utils/api_service.dart`.

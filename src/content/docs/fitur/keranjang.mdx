@@ -1,0 +1,32 @@
+---
+draft: false
+title: Keranjang
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Kelola item produk sebelum checkout.
+
+Yang Anda lihat: daftar item keranjang, kuantitas, dan aksi lanjut ke pemesanan.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Keranjang pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-keranjang.png', label: 'Keranjang' }]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman keranjang | `lib/pages/keranjang_page.dart` | Muat item, ubah kuantitas, hapus item, lanjut checkout |
+| API | `lib/utils/api_service.dart` | Operasi cart dan checkout source data |
+| Kontrak test | `test/cart_api_contract_test.dart` | Bentuk request cart |
+
+## Catatan
+
+- State kosong/error/loading mengikuti respons API cart.
+- Item diteruskan ke flow checkout dari halaman ini.
+
+**Source:** `lib/pages/keranjang_page.dart`, `lib/utils/api_service.dart`, `test/cart_api_contract_test.dart`.

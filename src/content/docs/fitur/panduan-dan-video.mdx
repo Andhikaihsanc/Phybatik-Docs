@@ -1,0 +1,33 @@
+---
+draft: false
+title: Panduan dan video
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Baca artikel panduan dan buka video/tutorial dari dalam aplikasi.
+
+Yang Anda lihat: daftar konten panduan dan pemutar video saat pengguna membuka materi bantuan.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Panduan pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-panduan.png', label: 'Panduan' }]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman panduan | `lib/pages/panduan_page.dart` | Daftar artikel/video dan pencarian topik |
+| YouTube iframe | `lib/pages/youtube_iframe_page.dart` | Memutar video YouTube di dalam aplikasi |
+| WebView | `lib/pages/in_app_webview_page.dart` | Membuka halaman eksternal |
+| Model | `lib/models/panduan_card_models.dart` | Struktur konten panduan |
+
+## Catatan
+
+- Konten video bergantung pada URL/konfigurasi konten yang tersedia.
+- Halaman WebView dipakai untuk link eksternal yang dibuka dari aplikasi.
+
+**Source:** `lib/pages/panduan_page.dart`, `lib/pages/youtube_iframe_page.dart`, `lib/pages/in_app_webview_page.dart`, `lib/models/panduan_card_models.dart`.

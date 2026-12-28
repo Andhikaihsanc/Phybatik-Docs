@@ -1,0 +1,34 @@
+---
+draft: false
+title: Notifikasi
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Lihat notifikasi aplikasi, status baca, dan navigasi dari notifikasi.
+
+Yang Anda lihat: daftar notifikasi, filter/badge status baca, serta perilaku saat notifikasi diketuk.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Notifikasi pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-notifikasi.png', label: 'Daftar notifikasi' }]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman notifikasi | `lib/pages/notification_page.dart` | Menampilkan daftar notifikasi dan state baca |
+| Push/local notification | `lib/utils/batik_notification_service.dart` | Inisialisasi notifikasi, permission, tap handler |
+| Device token | `lib/utils/device_token_registration_service.dart` | Registrasi token perangkat |
+| Draft reminder | `lib/utils/draft_reminder_service.dart` | Reminder draft lokal |
+| Model | `lib/models/notification_model.dart` | Data notifikasi |
+
+## Catatan
+
+- Navigasi dari notification tap dapat ditunda sampai router siap.
+- Payload notifikasi/deep link menentukan tujuan buka layar.
+
+**Source:** `lib/pages/notification_page.dart`, `lib/utils/batik_notification_service.dart`, `lib/utils/device_token_registration_service.dart`, `lib/utils/draft_reminder_service.dart`, `lib/models/notification_model.dart`.

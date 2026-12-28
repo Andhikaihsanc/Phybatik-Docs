@@ -1,0 +1,52 @@
+---
+const defaultItems = [
+  {
+    src: '/screenshots/mobile-home.png',
+    alt: 'Tampilan tab Home pada aplikasi PhyBatik di iPhone',
+    label: 'Home',
+  },
+  {
+    src: '/screenshots/mobile-batik-lens.png',
+    alt: 'Tampilan tab Batik Lens pada aplikasi PhyBatik di iPhone',
+    label: 'Batik Lens',
+  },
+  {
+    src: '/screenshots/mobile-kreasi.png',
+    alt: 'Tampilan tab Kreasi pada aplikasi PhyBatik di iPhone',
+    label: 'Kreasi',
+  },
+  {
+    src: '/screenshots/mobile-komunitas.png',
+    alt: 'Tampilan tab Komunitas pada aplikasi PhyBatik di iPhone',
+    label: 'Komunitas',
+  },
+  {
+    src: '/screenshots/mobile-profil.png',
+    alt: 'Tampilan tab Profil pada aplikasi PhyBatik di iPhone',
+    label: 'Profil',
+  },
+];
+
+interface Props {
+  items?: { src: string; label: string; alt?: string }[];
+  ariaLabel?: string;
+}
+
+const { items = defaultItems, ariaLabel = 'Tampilan aplikasi PhyBatik di iPhone' } =
+  Astro.props;
+---
+
+<div class="phone-showcase" role="group" aria-label={ariaLabel}>
+  {
+    items.map((item) => (
+      <figure class="phone-item">
+        <img
+          src={item.src}
+          alt={item.alt ?? `${item.label} pada aplikasi PhyBatik di iPhone`}
+          loading="lazy"
+        />
+        <figcaption>{item.label}</figcaption>
+      </figure>
+    ))
+  }
+</div>

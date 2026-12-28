@@ -1,0 +1,44 @@
+---
+draft: false
+title: Editor Isen
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Isi motif dengan detail isen lalu terapkan kembali ke desain Klowong.
+
+Yang Anda lihat: halaman pemilihan isen dan alat pengisian detail motif.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Editor Isen pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-isen.png', label: 'Editor Isen' }]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Klowong"] --> B["Buka Isen"]
+  B --> C["Pilih motif"]
+  C --> D["Opacity / tools"]
+  D --> E["Preview"]
+  E --> F["Apply"]
+  F --> G["Kembali ke Klowong"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Editor Isen | `lib/pages/isen_page.dart` | Pilih motif isen, opacity, tools, apply |
+| Aset isen | `assets/isen/` | Sumber motif isen lokal |
+| Caller | `lib/pages/klowong_page.dart` | Menerima hasil isen kembali ke editor |
+
+## Catatan
+
+- Isen mengembalikan result ke caller editor, bukan berdiri sendiri sebagai flow simpan terpisah.
+- Layout lebar menyediakan sidebar motif/tools.
+
+**Source:** `lib/pages/isen_page.dart`, `lib/pages/klowong_page.dart`, `assets/isen/`.

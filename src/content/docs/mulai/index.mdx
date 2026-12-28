@@ -1,0 +1,70 @@
+---
+draft: false
+title: Gambaran umum
+description: Cakupan dokumentasi dan batas verifikasi PhyBatik.
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Aplikasi seluler untuk membuat, menyusun, menyimpan, membagikan, dan memesan desain batik digital.
+
+PhyBatik adalah aplikasi Flutter untuk Android dan iOS. Dokumentasi ini disusun dari source repository `mobile-app` dan memisahkan fakta yang dapat diverifikasi dari detail backend atau release yang masih perlu dikonfirmasi.
+
+<PhoneShowcase />
+
+Lima tab di atas disusun oleh `MainBottomNavPage` (`lib/pages/main_navbar_page.dart`). Screenshot dan uraian fitur mengacu pada aplikasi di repository ini.
+
+## Yang bisa Anda lakukan
+
+| Bidang | Manfaat |
+| --- | --- |
+| Kreasi motif | Menyusun motif lewat editor Nithik, Klowong, dan Isen, lalu menyimpan draft lokal atau remote. |
+| Katalog & eksplorasi | Menelusuri Filobatik, Batik Hari Ini, UMKM, dan lokasi dari Beranda. |
+| Batik Lens | Mengidentifikasi motif dari gambar kamera beserta evidence, feedback, dan share. |
+| Commerce | Membuka mockup produk, mengelola keranjang, checkout/pembayaran, dan riwayat pesanan. |
+| Komunitas | Menjelajah feed karya, detail, like, share, serta mengunggah kreasi. |
+| Akun & preferensi | Login/register, profil, alamat, bahasa, tema, notifikasi, dan panduan video. |
+
+## Untuk siapa
+
+Pengguna yang ingin merancang dan memesan batik digital. Pengembang memakai dokumen ini untuk memahami layar, menjalankan aplikasi, mengubah fitur, dan merilis versi baru.
+
+## Platform dan bahasa
+
+- Platform: Android dan iOS dengan application/bundle ID `com.bfi.phybatik`.
+- Bahasa aplikasi: Indonesia (`id`) dan Inggris (`en`) pada `lib/l10n/app_id.arb` dan `lib/l10n/app_en.arb`, dengan `id` sebagai preferred locale di `l10n.yaml`.
+- Titik masuk: `lib/main.dart` dengan `MaterialApp` dan `onGenerateRoute` dari `lib/routes.dart`.
+
+## Tamu atau akun
+
+Aplikasi menyimpan `guest_id` untuk flow yang didukung backend. Login email, register, dan Google OAuth menghasilkan `auth_token` sebelum kembali ke shell utama. Lihat [Autentikasi](/fitur/autentikasi/).
+
+## Prinsip dokumentasi
+
+1. Path source selalu ditulis pada bagian `Source`.
+2. Screenshot berasal dari aplikasi yang benar-benar dijalankan atau diberi placeholder.
+3. Perbedaan Android dan iOS ditulis hanya jika terlihat di source, dependency, atau test.
+4. Detail backend yang belum memiliki sumber kontrak diberi catatan pertanyaan.
+
+## Status verifikasi
+
+| Area | Status |
+| --- | --- |
+| Struktur Flutter dan halaman | Diverifikasi pada repository `mobile-app` |
+| Dependency utama | Diverifikasi dari `pubspec.yaml` |
+| API detail | Diverifikasi dari `lib/utils/api_service.dart`; kontrak server perlu dikonfirmasi |
+| Screenshot | Diambil dari runtime jika flow dan environment tersedia |
+
+## Selanjutnya
+
+<div class="doc-cards">
+  <a class="doc-card" href="/mulai/quick-start/"><span class="doc-card-title">Mulai cepat</span><span class="doc-card-body">Jalankan aplikasi secara lokal.</span></a>
+  <a class="doc-card" href="/mulai/struktur-proyek/"><span class="doc-card-title">Struktur proyek</span><span class="doc-card-body">Folder `lib/` dan isi masing-masing.</span></a>
+  <a class="doc-card" href="/mulai/arsitektur/"><span class="doc-card-title">Arsitektur</span><span class="doc-card-body">Lapisan UI, API, dan penyimpanan lokal.</span></a>
+  <a class="doc-card" href="/mulai/alur-startup/"><span class="doc-card-title">Alur awal aplikasi</span><span class="doc-card-body">Dari peluncuran sampai layar pertama.</span></a>
+  <a class="doc-card" href="/mulai/alur-rilis/"><span class="doc-card-title">Alur rilis</span><span class="doc-card-body">Quality gate hingga distribusi release.</span></a>
+  <a class="doc-card" href="/fitur/"><span class="doc-card-title">Fitur</span><span class="doc-card-body">Setiap layar dan jalur kodenya.</span></a>
+  <a class="doc-card" href="/referensi/"><span class="doc-card-title">Referensi</span><span class="doc-card-body">Endpoint, penyimpanan, dan lingkungan.</span></a>
+</div>
+
+**Source:** `README.md`, `lib/main.dart`, `lib/routes.dart`, `lib/pages/main_navbar_page.dart`, `lib/utils/api_service.dart`, `l10n.yaml`, `lib/l10n/`, dan `pubspec.yaml`.

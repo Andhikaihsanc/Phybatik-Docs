@@ -1,0 +1,32 @@
+---
+draft: false
+title: Upload kreasi
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Unggah kreasi ke komunitas PhyBatik dengan judul dan deskripsi.
+
+Yang Anda lihat: form unggah karya dari koleksi pengguna ke feed komunitas.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Unggah kreasi pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-upload-kreasi.png', label: 'Unggah kreasi' }]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman upload | `lib/pages/upload_kreasi_page.dart` | Form judul/deskripsi dan submit karya |
+| API | `lib/utils/api_service.dart` | Multipart upload kreasi |
+| Kontrak test | `test/upload_kreasi_api_contract_test.dart` | Bentuk request upload |
+
+## Catatan
+
+- Opsi publikasi/komersial mengikuti UI dan response API yang aktif.
+- Jangan kirim credential atau file sensitif saat menguji upload.
+
+**Source:** `lib/pages/upload_kreasi_page.dart`, `lib/utils/api_service.dart`, `test/upload_kreasi_api_contract_test.dart`.

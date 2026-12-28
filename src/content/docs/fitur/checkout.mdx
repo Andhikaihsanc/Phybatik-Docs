@@ -1,0 +1,45 @@
+---
+draft: false
+title: Checkout dan pembayaran
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Pilih alamat, ongkir, dan metode pembayaran untuk membuat pesanan.
+
+Yang Anda lihat: ringkasan pemesanan dan langkah pembayaran sebelum order dibuat.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Checkout pada aplikasi PhyBatik"
+  items={[{ src: '/screenshots/mobile-checkout.png', label: 'Checkout' }]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Keranjang"] --> B["Checkout"]
+  B --> C["Pilih alamat"]
+  C --> D["Pilih courier"]
+  D --> E["Hitung ongkir"]
+  E --> F["Pilih pembayaran"]
+  F --> G["Create order"]
+  G --> H["Order detail"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman checkout | `lib/pages/checkout_page.dart` | Alamat, courier, ongkir, payment, create order |
+| Order model | `lib/models/order_model.dart` | Data order/pembayaran |
+| Alamat | `lib/models/user_address_model.dart` | Alamat pengiriman |
+
+## Catatan
+
+- Opsi pembayaran mengikuti response backend yang aktif.
+- Jangan mencatat payload pembayaran sensitif di dokumentasi.
+
+**Source:** `lib/pages/checkout_page.dart`, `lib/models/order_model.dart`, `lib/models/user_address_model.dart`, `test/checkout_page_test.dart`.
