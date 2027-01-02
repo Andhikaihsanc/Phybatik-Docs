@@ -1,0 +1,49 @@
+---
+draft: false
+title: Editor Klowong
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Susun motif pada kanvas Klowong dengan layer, warna, dan isen.
+
+Yang Anda lihat: kanvas Klowong untuk menyusun objek motif dan menyiapkan hasil desain.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Editor Klowong pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-klowong.png', label: 'Editor Klowong' },
+    { src: '/screenshots/mobile-klowong-colored.png', label: 'Motif Klowong berwarna' },
+  ]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Buka Klowong"] --> B["Load draft / template"]
+  B --> C["Susun motif"]
+  C --> D["Transform / multiselect"]
+  D --> E["Warna dan isen"]
+  E --> F["Simpan"]
+  F --> G["Generated result"]
+  G --> H["Mockup / upload"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Editor Klowong | `lib/pages/klowong_page.dart` | Canvas, layer, warna, isen, transform |
+| Hasil generate | `lib/pages/generated_klowong_page.dart` | Hasil desain Klowong |
+| Draft model | `lib/models/draftKlowong_model.dart` | Motif object, layer, warna, metadata |
+| Penyimpanan | `lib/db/database_helper.dart` | Draft lokal SQLite |
+
+## Catatan
+
+- Editor menerima `draftId`, remote collection ID, dan mode return via route arguments.
+- Layout editor memakai panel yang responsif dan perlu dicek pada ukuran layar yang terdampak.
+
+**Source:** `lib/pages/klowong_page.dart`, `lib/pages/generated_klowong_page.dart`, `lib/models/draftKlowong_model.dart`, `lib/db/database_helper.dart`.

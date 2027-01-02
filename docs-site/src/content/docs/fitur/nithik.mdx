@@ -1,0 +1,51 @@
+---
+draft: false
+title: Editor Nithik
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Buat pola motif dari bentuk dasar dengan layer, transform, dan simpan draft.
+
+Yang Anda lihat: canvas editor Nithik saat pengguna menyusun motif. Pemilihan templat dibahas di [Template Nithik](../nithik-template/).
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Editor Nithik pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-nithik.png', label: 'Editor Nithik' },
+    { src: '/screenshots/mobile-nithik-preview.png', label: 'Pratinjau Nithik' },
+    { src: '/screenshots/mobile-nithik-result.png', label: 'Hasil Nithik' },
+  ]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Buka Nithik"] --> B["Load draft"]
+  B --> C["Box / layer"]
+  C --> D["Transform"]
+  D --> E["Undo / redo"]
+  C --> F["Save draft"]
+  F --> G["Generate result"]
+  G --> H["Mockup / collection"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Editor Nithik | `lib/pages/nithik_page.dart` | Canvas, layer, transform, undo/redo, save |
+| Hasil generate | `lib/pages/generated_nithik_page.dart` | Hasil motif yang disimpan/diteruskan |
+| Draft model | `lib/models/draftNithik_model.dart` | Project, box, layer, undo/redo stack |
+| Penyimpanan | `lib/db/database_helper.dart` | Draft lokal SQLite |
+
+## Catatan
+
+- Route `/nithik` menerima draft ID atau data draft.
+- Coachmark dapat dimulai lewat route argument.
+- Screenshot editor menampilkan kanvas kosong; konten bergantung pada draft/templat yang dipilih.
+
+**Source:** `lib/pages/nithik_page.dart`, `lib/pages/generated_nithik_page.dart`, `lib/models/draftNithik_model.dart`, `lib/db/database_helper.dart`, `lib/utils/nithik_collection_service.dart`.

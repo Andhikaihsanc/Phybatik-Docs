@@ -1,19 +1,23 @@
 ---
 draft: false
-title: Checkout dan pembayaran
+title: Keranjang, checkout dan pembayaran
 ---
 
 import PhoneShowcase from '../../../components/PhoneShowcase.astro';
 
-Pilih alamat, ongkir, dan metode pembayaran untuk membuat pesanan.
+Kelola item di keranjang, pilih alamat dan ongkir, lalu tentukan metode pembayaran untuk membuat pesanan.
 
-Yang Anda lihat: ringkasan pemesanan dan langkah pembayaran sebelum order dibuat.
+Yang Anda lihat: daftar keranjang, ringkasan pemesanan, dan langkah pembayaran sebelum order dibuat.
 
 ## Screenshot
 
 <PhoneShowcase
-  ariaLabel="Checkout pada aplikasi PhyBatik"
-  items={[{ src: '/screenshots/mobile-checkout.png', label: 'Checkout' }]}
+  ariaLabel="Keranjang dan checkout pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-keranjang.png', label: 'Keranjang' },
+    { src: '/screenshots/mobile-checkout.png', label: 'Checkout' },
+    { src: '/screenshots/mobile-checkout-payment.png', label: 'Pembayaran' },
+  ]}
 />
 
 ## Alur
@@ -33,7 +37,9 @@ flowchart TD
 
 | Komponen | File | Peran |
 | --- | --- | --- |
+| Halaman keranjang | `lib/pages/keranjang_page.dart` | Muat item, ubah kuantitas, hapus item, lanjut checkout |
 | Halaman checkout | `lib/pages/checkout_page.dart` | Alamat, courier, ongkir, payment, create order |
+| API | `lib/utils/api_service.dart` | Operasi keranjang dan checkout |
 | Order model | `lib/models/order_model.dart` | Data order/pembayaran |
 | Alamat | `lib/models/user_address_model.dart` | Alamat pengiriman |
 

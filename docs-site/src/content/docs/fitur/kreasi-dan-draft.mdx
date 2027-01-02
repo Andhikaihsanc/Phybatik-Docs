@@ -1,0 +1,51 @@
+---
+draft: false
+title: Kreasi dan draft
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Mulai kreasi Nithik/Klowong, kelola draft, dan lanjutkan ke editor.
+
+Yang Anda lihat: titik masuk pembuatan motif, daftar draft/kreasi, dan pemilihan templat dasar.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Kreasi dan draft pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-kreasi.png', label: 'Kreasi' },
+    { src: '/screenshots/mobile-draft-nithik.png', label: 'Draft Nithik' },
+    { src: '/screenshots/mobile-draft-klowong.png', label: 'Draft Klowong' },
+  ]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Kreasi"] --> B["Pilih Nithik / Klowong"]
+  B --> C["Buat draft SQLite"]
+  C --> D["Editor"]
+  D --> E["Simpan lokal"]
+  D --> F["Upload / sync"]
+  E --> G["Hasil generate"]
+  F --> G
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman kreasi | `lib/pages/kreasi_page.dart` | Entry point Nithik/Klowong, draft, template |
+| Draft Nithik | `lib/models/draftNithik_model.dart` | Struktur draft Nithik lokal |
+| Draft Klowong | `lib/models/draftKlowong_model.dart` | Struktur draft Klowong lokal |
+| Pembukaan draft | `lib/utils/draft_opening_service.dart` | Buka draft lokal/remote |
+| Penyimpanan lokal | `lib/db/database_helper.dart` | SQLite draft dan metadata |
+
+## Catatan
+
+- Draft dapat dibuka kembali lewat ID lokal atau referensi koleksi remote.
+- Perubahan draft perlu menjaga kompatibilitas payload lama.
+
+**Source:** `lib/pages/kreasi_page.dart`, `lib/utils/draft_opening_service.dart`, `lib/db/database_helper.dart`, `lib/models/draftNithik_model.dart`, `lib/models/draftKlowong_model.dart`.

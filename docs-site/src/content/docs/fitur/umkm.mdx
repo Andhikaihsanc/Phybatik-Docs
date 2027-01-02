@@ -1,0 +1,35 @@
+---
+draft: false
+title: UMKM dan lokasi
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Temukan UMKM batik dan buka lokasi yang relevan dari aplikasi.
+
+Yang Anda lihat: halaman Jelajah UMKM yang menampilkan daftar/lokasi tempat sesuai data yang tersedia.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Jelajah UMKM pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-umkm.png', label: 'Jelajah UMKM' },
+    { src: '/screenshots/mobile-umkm-detail.png', label: 'Detail UMKM' },
+  ]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman UMKM | `lib/pages/umkm_page.dart` | Menampilkan daftar/lokasi UMKM dan fokus nama lokasi |
+| Model | `lib/models/umkm_place.dart` | Data tempat UMKM |
+| Route | `lib/routes.dart` | Argumen `isDarkMode` dan `focusPlaceName` |
+
+## Catatan
+
+- Screenshot menunjukkan state saat data daftar tidak tersedia di environment yang dipakai capture.
+- Saat data tersedia, halaman dapat dibuka dengan fokus ke nama tempat tertentu.
+
+**Source:** `lib/pages/umkm_page.dart`, `lib/models/umkm_place.dart`, `lib/routes.dart`.

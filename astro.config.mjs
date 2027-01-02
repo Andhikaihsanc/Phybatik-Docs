@@ -69,6 +69,7 @@ export default defineConfig({
               items: [
                 { label: 'Kreasi dan draft', link: '/fitur/kreasi-dan-draft/' },
                 { label: 'Editor Nithik', link: '/fitur/nithik/' },
+                { label: 'Template Nithik', link: '/fitur/nithik-template/' },
                 { label: 'Editor Klowong', link: '/fitur/klowong/' },
                 { label: 'Editor Isen', link: '/fitur/isen/' },
                 { label: 'Mockup produk', link: '/fitur/mockup/' },
@@ -78,8 +79,7 @@ export default defineConfig({
             {
               label: 'Belanja & komunitas',
               items: [
-                { label: 'Keranjang', link: '/fitur/keranjang/' },
-                { label: 'Checkout dan pembayaran', link: '/fitur/checkout/' },
+                { label: 'Keranjang, checkout dan pembayaran', link: '/fitur/checkout/' },
                 { label: 'Pesanan', link: '/fitur/pesanan/' },
                 { label: 'Komunitas', link: '/fitur/komunitas/' },
               ],

@@ -1,0 +1,49 @@
+---
+draft: false
+title: Filobatik
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Jelajahi pohon motif batik dan cari motif pada tampilan filomemetika.
+
+Yang Anda lihat: visualisasi pohon motif yang bisa dijelajahi pengguna untuk menemukan motif.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Filobatik pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-filobatik.png', label: 'Filomemetika' },
+    { src: '/screenshots/mobile-filobatik-list.png', label: 'Daftar motif' },
+    { src: '/screenshots/mobile-filobatik-detail.png', label: 'Detail motif' },
+    { src: '/screenshots/mobile-filobatik-positions.png', label: 'Posisi motif' },
+  ]}
+/>
+
+## Alur
+
+```mermaid
+flowchart TD
+  A["Buka Filobatik"] --> B["Load tree"]
+  B --> C["Pilih cabang"]
+  C --> D["Cari motif"]
+  D --> E["Fokus motif"]
+  E --> F["Preview"]
+  F --> G["Kembali ke caller"]
+```
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Halaman Filobatik | `lib/pages/filobatik_page.dart` | Navigasi pohon motif, pencarian, fokus motif |
+| Data filomemetika | `lib/features/filomemetika/backbone.dart` | Struktur pohon/motif |
+| Aset motif | `assets/motif/` | Sumber gambar motif lokal |
+
+## Catatan
+
+- Halaman ini juga dipakai sebagai sumber eksplorasi motif dari konteks lain.
+- Performa interaksi pohon perlu dicek pada perangkat dengan layar kecil.
+
+**Source:** `lib/pages/filobatik_page.dart`, `lib/features/filomemetika/`, `assets/motif/`.

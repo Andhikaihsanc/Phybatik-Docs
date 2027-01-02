@@ -1,0 +1,27 @@
+---
+draft: false
+title: Template Nithik
+---
+
+import PhoneShowcase from '../../../components/PhoneShowcase.astro';
+
+Pilih bentuk dasar untuk memulai motif Nithik, lalu lihat hasil template sebelum melanjutkan ke editor.
+
+## Screenshot
+
+<PhoneShowcase
+  ariaLabel="Template Nithik pada aplikasi PhyBatik"
+  items={[
+    { src: '/screenshots/mobile-nithik-template.png', label: 'Template Nithik' },
+    { src: '/screenshots/mobile-nithik-template-result.png', label: 'Hasil template Nithik' },
+  ]}
+/>
+
+## Layar dan data
+
+| Komponen | File | Peran |
+| --- | --- | --- |
+| Editor Nithik | `lib/pages/nithik_page.dart` | Membuka dan mengedit motif dari template |
+| Draft Nithik | `lib/models/draftNithik_model.dart` | Menyimpan project, box, dan layer |
+
+**Source:** `lib/pages/nithik_page.dart`, `lib/models/draftNithik_model.dart`.
